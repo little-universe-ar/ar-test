@@ -21,7 +21,7 @@
     embedded
     vr-mode-ui="enabled: false"
     renderer="logarithmicDepthBuffer: true; antialias: true; colorManagement: true;"
-    arjs="trackingMethod: best; sourceType: webcam; debugUIEnabled: false; detectionMode: mono; patternRatio: 0.72;">
+    arjs="trackingMethod: best; sourceType: webcam; debugUIEnabled: false; detectionMode: mono_and_matrix; matrixCodeType: 3x3;">
     <a-assets timeout="10000">
       <img id="mapImage" src="ar-image.png" alt="リトルユニバース館内マップ">
     </a-assets>
@@ -33,9 +33,9 @@
       url="marker.patt"
       emitevents="true"
       smooth="true"
-      smoothCount="12"
-      smoothTolerance="0.015"
-      smoothThreshold="2"
+      smoothCount="20"
+      smoothTolerance="0.02"
+      smoothThreshold="3"
       grace-visibility="delay: 1200">
 
       <!-- このentity全体をタッチ操作します -->
