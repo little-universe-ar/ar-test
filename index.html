@@ -51,14 +51,14 @@
           position="0 0.045 0"
           width="2.78"
           height="0.09"
-          depth="2.08"
+          depth="2.62"
           material="color: #d9d9d9; roughness: 0.82; metalness: 0.02">
         </a-box>
         <a-plane
           position="0 0.095 0"
           rotation="-90 0 0"
           width="2.7"
-          height="2.0"
+          height="2.55"
           material="color: #ffffff; roughness: 0.9">
         </a-plane>
 
@@ -68,16 +68,53 @@
           position="0 0.101 0"
           rotation="-90 0 0"
           width="2.65"
-          height="1.95">
+          height="2.50">
         </a-image>
 
-        <!-- レトロ東京エリアを立体的に強調 -->
+        <!-- 動作確認用の簡易立体パーツ。MAPの主要エリアに薄い模型を重ねています -->
         <a-box
-          position="-0.13 0.19 0.03"
-          width="0.72"
-          height="0.18"
+          position="-0.83 0.16 -0.34"
+          width="0.42"
+          height="0.12"
           depth="0.62"
-          material="color: #ff3b30; opacity: 0.42; transparent: true; roughness: 0.65">
+          material="color: #ffffff; opacity: 0.72; transparent: true; roughness: 0.78">
+        </a-box>
+        <a-box
+          position="-0.41 0.17 -0.39"
+          width="0.52"
+          height="0.14"
+          depth="0.66"
+          material="color: #ffb9b3; opacity: 0.66; transparent: true; roughness: 0.74">
+        </a-box>
+        <a-box
+          position="0.18 0.16 -0.44"
+          width="0.48"
+          height="0.12"
+          depth="0.54"
+          material="color: #ffffff; opacity: 0.72; transparent: true; roughness: 0.78">
+        </a-box>
+
+        <!-- レトロ東京エリアを少し高くして現在地を強調 -->
+        <a-box
+          position="-0.18 0.20 0.13"
+          width="0.64"
+          height="0.18"
+          depth="0.78"
+          material="color: #ff8d83; opacity: 0.55; transparent: true; roughness: 0.65">
+        </a-box>
+        <a-box
+          position="0.83 0.16 -0.34"
+          width="0.56"
+          height="0.12"
+          depth="0.98"
+          material="color: #ffb9b3; opacity: 0.62; transparent: true; roughness: 0.76">
+        </a-box>
+        <a-box
+          position="0.74 0.18 0.72"
+          width="0.62"
+          height="0.15"
+          depth="0.32"
+          material="color: #ed1c24; opacity: 0.48; transparent: true; roughness: 0.7">
         </a-box>
 
         <!-- 既存の現在地表示を継続使用 -->
