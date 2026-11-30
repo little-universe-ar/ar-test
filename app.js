@@ -50,6 +50,7 @@ AFRAME.registerComponent('touch-transform', {
     this.rotationY = INITIAL_TRANSFORM.rotationY;
     this.lastTouch = null;
     this.lastPinchDistance = null;
+    this.transformFrame = null;
 
     this.onTouchStart = this.onTouchStart.bind(this);
     this.onTouchMove = this.onTouchMove.bind(this);
@@ -69,6 +70,7 @@ AFRAME.registerComponent('touch-transform', {
     document.removeEventListener('touchend', this.onTouchEnd);
     document.removeEventListener('touchcancel', this.onTouchEnd);
     document.getElementById('resetButton')?.removeEventListener('click', this.reset);
+    if (this.transformFrame) cancelAnimationFrame(this.transformFrame);
   },
 
   isControl(target) {
@@ -132,12 +134,17 @@ AFRAME.registerComponent('touch-transform', {
   },
 
   applyTransform() {
-    this.el.object3D.scale.setScalar(this.scale);
-    this.el.object3D.rotation.set(
-      THREE.MathUtils.degToRad(this.rotationX),
-      THREE.MathUtils.degToRad(this.rotationY),
-      0
-    );
+    if (this.transformFrame) return;
+
+    this.transformFrame = requestAnimationFrame(() => {
+      this.el.object3D.scale.setScalar(this.scale);
+      this.el.object3D.rotation.set(
+        THREE.MathUtils.degToRad(this.rotationX),
+        THREE.MathUtils.degToRad(this.rotationY),
+        0
+      );
+      this.transformFrame = null;
+    });
   },
 
   reset() {
@@ -152,12 +159,18 @@ AFRAME.registerComponent('touch-transform', {
 });
 
 AFRAME.registerComponent('look-at-camera', {
-  tick() {
+  init() {
+    this.cameraPosition = new THREE.Vector3();
+  },
+
+  tick(time) {
+    if (this.lastUpdate && time - this.lastUpdate < 50) return;
+    this.lastUpdate = time;
+
     const camera = document.getElementById('arCamera')?.object3D;
     if (!camera) return;
-    const cameraPosition = new THREE.Vector3();
-    camera.getWorldPosition(cameraPosition);
-    this.el.object3D.lookAt(cameraPosition);
+    camera.getWorldPosition(this.cameraPosition);
+    this.el.object3D.lookAt(this.cameraPosition);
   }
 });
 
