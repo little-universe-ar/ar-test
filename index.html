@@ -2,228 +2,105 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
-
-  <meta name="viewport"
-        content="width=device-width,
-        initial-scale=1.0,
-        user-scalable=no">
-
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#111111">
+  <title>リトルユニバース 館内WebAR</title>
   <script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
   <script src="https://raw.githack.com/AR-js-org/AR.js/master/aframe/build/aframe-ar.js"></script>
-
-  <script>
-    /*
-      マーカーを一瞬見失っても、
-      指定時間だけ最後の位置にARを残す
-    */
-    AFRAME.registerComponent('grace-visibility', {
-      schema: {
-        delay: {
-          type: 'number',
-          default: 800
-        }
-      },
-
-      init: function () {
-        this.markerFound = false;
-        this.visibleUntil = 0;
-
-        this.el.addEventListener('markerFound', () => {
-          this.markerFound = true;
-          this.visibleUntil = 0;
-          this.el.object3D.visible = true;
-        });
-
-        this.el.addEventListener('markerLost', () => {
-          this.markerFound = false;
-
-          this.visibleUntil =
-            performance.now() + this.data.delay;
-        });
-      },
-
-      tick: function () {
-
-        if (this.markerFound) {
-          this.el.object3D.visible = true;
-          return;
-        }
-
-        /*
-          認識を失ってから0.8秒以内なら
-          最後の位置で表示を維持
-        */
-        if (
-          this.visibleUntil > 0 &&
-          performance.now() < this.visibleUntil
-        ) {
-          this.el.object3D.visible = true;
-
-        } else if (this.visibleUntil > 0) {
-
-          this.el.object3D.visible = false;
-        }
-      }
-    });
-  </script>
-
-  <style>
-    body {
-      margin: 0;
-      overflow: hidden;
-    }
-
-    .guide {
-      position: fixed;
-      top: 15px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 9999;
-
-      background: rgba(0,0,0,.72);
-      color: white;
-
-      padding: 10px 16px;
-      border-radius: 20px;
-
-      font-family: sans-serif;
-      font-size: 14px;
-      text-align: center;
-
-      pointer-events: none;
-    }
-  </style>
-
+  <script src="app.js"></script>
+  <link rel="stylesheet" href="styles.css">
 </head>
-
 <body>
+  <div class="guide" id="guide" role="status">LUマーカーにカメラを向けてください</div>
+  <div class="controls" aria-label="AR操作">
+    <button id="resetButton" type="button" aria-label="表示を初期状態に戻す">↺ リセット</button>
+  </div>
+  <div class="gesture-help" aria-hidden="true">1本指：回転　2本指：拡大・縮小</div>
 
-<div class="guide">
-  スマホを動かして館内MAPを見てみよう
-</div>
+  <a-scene
+    embedded
+    vr-mode-ui="enabled: false"
+    renderer="logarithmicDepthBuffer: true; antialias: true; colorManagement: true;"
+    arjs="trackingMethod: best; sourceType: webcam; debugUIEnabled: false; detectionMode: mono; patternRatio: 0.72;">
+    <a-assets timeout="10000">
+      <img id="mapImage" src="ar-image.png" alt="リトルユニバース館内マップ">
+    </a-assets>
 
-<a-scene
-  embedded
-  vr-mode-ui="enabled: false"
-  renderer="logarithmicDepthBuffer: true;"
-  arjs="
-    trackingMethod: best;
-    sourceType: webcam;
-    debugUIEnabled: false;
-    detectionMode: mono_and_matrix;
-    matrixCodeType: 3x3;
-  ">
+    <!-- 既存のLUマーカーを継続使用 -->
+    <a-marker
+      id="luMarker"
+      type="pattern"
+      url="marker.patt"
+      emitevents="true"
+      smooth="true"
+      smoothCount="12"
+      smoothTolerance="0.015"
+      smoothThreshold="2"
+      grace-visibility="delay: 1200">
 
-  <a-assets>
-    <img id="mapImage" src="ar-image.png">
-  </a-assets>
-
-
-  <!-- LUマーカー -->
-  <a-marker
-    type="pattern"
-    url="marker.patt"
-
-    smooth="true"
-    smoothCount="20"
-    smoothTolerance="0.02"
-    smoothThreshold="3"
-
-    grace-visibility="delay: 800">
-
-
-    <!-- MAP全体 -->
-    <a-entity rotation="0 0 0">
-
-
-      <!-- 白い土台 -->
-      <a-plane
-        position="0 0.04 0"
-        rotation="-90 0 0"
-        width="2.7"
-        height="2.0"
-        color="#ffffff">
-      </a-plane>
-
-
-      <!-- 館内マップ -->
-      <a-image
-        src="#mapImage"
-        position="0 0.055 0"
-        rotation="-90 0 0"
-        width="2.65"
-        height="1.95">
-      </a-image>
-
-
-      <!-- レトロ東京 強調 -->
-      <a-box
-        position="-0.13 0.14 0.03"
-        width="0.72"
-        height="0.16"
-        depth="0.62"
-        material="
-          color: #ff3b30;
-          opacity: 0.38;
-          transparent: true;">
-      </a-box>
-
-
-      <!-- 現在地ピン -->
-      <a-cone
-        position="-0.13 0.42 0.03"
-        radius-bottom="0.11"
-        radius-top="0"
-        height="0.25"
-        rotation="180 0 0"
-        color="#e60012">
-      </a-cone>
-
-
-      <a-sphere
-        position="-0.13 0.59 0.03"
-        radius="0.105"
-        color="#e60012">
-      </a-sphere>
-
-
-      <!-- 現在地ラベル -->
+      <!-- このentity全体をタッチ操作します -->
       <a-entity
-        position="-0.13 0.85 0.03">
+        id="mapModel"
+        position="0 0 0"
+        rotation="0 0 0"
+        scale="1 1 1"
+        touch-transform="minScale: 0.55; maxScale: 2.8; rotationSensitivity: 0.45">
 
+        <!-- 模型の厚みを表現する土台 -->
+        <a-box
+          position="0 0.045 0"
+          width="2.78"
+          height="0.09"
+          depth="2.08"
+          material="color: #d9d9d9; roughness: 0.82; metalness: 0.02">
+        </a-box>
         <a-plane
-          width="0.95"
-          height="0.33"
-          color="#ffffff"
-          opacity="0.92">
+          position="0 0.095 0"
+          rotation="-90 0 0"
+          width="2.7"
+          height="2.0"
+          material="color: #ffffff; roughness: 0.9">
         </a-plane>
 
-        <a-text
-          value="YOU ARE HERE"
-          position="0 0.055 0.01"
-          align="center"
-          width="1.7"
+        <!-- 既存の館内MAP画像を継続使用 -->
+        <a-image
+          src="#mapImage"
+          position="0 0.101 0"
+          rotation="-90 0 0"
+          width="2.65"
+          height="1.95">
+        </a-image>
+
+        <!-- レトロ東京エリアを立体的に強調 -->
+        <a-box
+          position="-0.13 0.19 0.03"
+          width="0.72"
+          height="0.18"
+          depth="0.62"
+          material="color: #ff3b30; opacity: 0.42; transparent: true; roughness: 0.65">
+        </a-box>
+
+        <!-- 既存の現在地表示を継続使用 -->
+        <a-cone
+          position="-0.13 0.49 0.03"
+          radius-bottom="0.11"
+          radius-top="0"
+          height="0.25"
+          rotation="180 0 0"
           color="#e60012">
-        </a-text>
-
-        <a-text
-          value="RETRO TOKYO"
-          position="0 -0.07 0.01"
-          align="center"
-          width="1.5"
-          color="#111111">
-        </a-text>
-
+        </a-cone>
+        <a-sphere position="-0.13 0.66 0.03" radius="0.105" color="#e60012"></a-sphere>
+        <a-entity position="-0.13 0.92 0.03" look-at-camera>
+          <a-plane width="0.95" height="0.33" color="#ffffff" opacity="0.94"></a-plane>
+          <a-text value="YOU ARE HERE" position="0 0.055 0.01" align="center" width="1.7" color="#e60012"></a-text>
+          <a-text value="RETRO TOKYO" position="0 -0.07 0.01" align="center" width="1.5" color="#111111"></a-text>
+        </a-entity>
       </a-entity>
+    </a-marker>
 
-    </a-entity>
-
-  </a-marker>
-
-
-  <a-entity camera></a-entity>
-
-</a-scene>
-
+    <a-entity light="type: ambient; color: #ffffff; intensity: 0.9"></a-entity>
+    <a-entity light="type: directional; color: #ffffff; intensity: 0.7" position="-1 2 1"></a-entity>
+    <a-entity id="arCamera" camera></a-entity>
+  </a-scene>
 </body>
 </html>
