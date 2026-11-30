@@ -164,7 +164,8 @@ AFRAME.registerComponent('look-at-camera', {
   },
 
   tick(time) {
-    if (this.lastUpdate && time - this.lastUpdate < 50) return;
+    // ラベルの追従性を保ちつつ、毎フレーム計算より負荷を抑える（約30fps）
+    if (this.lastUpdate && time - this.lastUpdate < 33) return;
     this.lastUpdate = time;
 
     const camera = document.getElementById('arCamera')?.object3D;
