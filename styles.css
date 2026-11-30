@@ -11,7 +11,8 @@ body {
   overflow: hidden;
   overscroll-behavior: none;
   touch-action: none;
-  background: #000;
+  /* AR.jsが背面に配置するカメラ映像を隠さない */
+  background: transparent;
 }
 
 .guide,
