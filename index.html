@@ -23,7 +23,7 @@
     renderer="antialias: false; alpha: true; colorManagement: true; precision: mediump;"
     arjs="trackingMethod: best; sourceType: webcam; sourceWidth: 960; sourceHeight: 540; displayWidth: 960; displayHeight: 540; debugUIEnabled: false; detectionMode: mono_and_matrix; matrixCodeType: 3x3;">
     <a-assets timeout="10000">
-      <img id="mapImage" src="ar-image.png" crossorigin="anonymous" alt="リトルユニバース館内マップ">
+      <img id="mapImage" src="map-texture.jpg" crossorigin="anonymous" alt="リトルユニバース館内マップ">
     </a-assets>
 
     <!-- 既存のLUマーカーを継続使用 -->
@@ -58,7 +58,7 @@
         <a-plane
           position="0 0.102 0"
           rotation="-90 0 0"
-          width="2.65"
+          width="2.50"
           height="2.50"
           material="src: #mapImage; shader: flat; side: double; transparent: false">
         </a-plane>
