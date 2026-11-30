@@ -175,6 +175,32 @@ AFRAME.registerComponent('look-at-camera', {
   }
 });
 
+// 古いスマートフォンでミップマップ生成が崩れ、市松模様になるのを防ぎます。
+AFRAME.registerComponent('stable-map-texture', {
+  init() {
+    this.configureTexture = this.configureTexture.bind(this);
+    this.el.addEventListener('materialtextureloaded', this.configureTexture);
+    this.el.addEventListener('object3dset', this.configureTexture);
+    this.configureTexture();
+  },
+
+  remove() {
+    this.el.removeEventListener('materialtextureloaded', this.configureTexture);
+    this.el.removeEventListener('object3dset', this.configureTexture);
+  },
+
+  configureTexture() {
+    const texture = this.el.getObject3D('mesh')?.material?.map;
+    if (!texture) return;
+
+    texture.generateMipmaps = false;
+    texture.minFilter = THREE.LinearFilter;
+    texture.magFilter = THREE.LinearFilter;
+    texture.anisotropy = 1;
+    texture.needsUpdate = true;
+  }
+});
+
 function updateGuide(message) {
   const guide = document.getElementById('guide');
   if (guide) guide.textContent = message;
