@@ -23,10 +23,7 @@
     renderer="antialias: false; alpha: true; colorManagement: true; precision: mediump;"
     arjs="trackingMethod: best; sourceType: webcam; sourceWidth: 960; sourceHeight: 540; displayWidth: 960; displayHeight: 540; debugUIEnabled: false; detectionMode: mono_and_matrix; matrixCodeType: 3x3;">
     <a-assets timeout="10000">
-      <img id="mapTopLeft" src="map-top-left.jpg" crossorigin="anonymous" alt="館内マップ左上">
-      <img id="mapTopRight" src="map-top-right.jpg" crossorigin="anonymous" alt="館内マップ右上">
-      <img id="mapBottomLeft" src="map-bottom-left.jpg" crossorigin="anonymous" alt="館内マップ左下">
-      <img id="mapBottomRight" src="map-bottom-right.jpg" crossorigin="anonymous" alt="館内マップ右下">
+      <img id="mapImage" src="map-texture.jpg" crossorigin="anonymous" alt="リトルユニバース館内マップ">
     </a-assets>
 
     <!-- 既存のLUマーカーを継続使用 -->
@@ -49,42 +46,23 @@
         scale="1 1 1"
         touch-transform="minScale: 0.55; maxScale: 2.8; rotationSensitivity: 0.45">
 
-        <!-- 模型の厚みを表現する土台 -->
-        <a-box
-          position="0 0.045 0"
-          width="2.78"
-          height="0.09"
-          depth="2.62"
-          material="color: #d9d9d9; roughness: 0.82; metalness: 0.02">
-        </a-box>
-        <!-- 古い端末でも安定して表示できるよう、館内MAPを4枚に分割しています -->
+        <!-- MAPの真下には面を置かず、外周だけで模型の厚みを表現します -->
+        <a-box position="-1.28 0.055 0" width="0.06" height="0.11" depth="2.62"
+          material="color: #d9d9d9; roughness: 0.82; metalness: 0.02"></a-box>
+        <a-box position="1.28 0.055 0" width="0.06" height="0.11" depth="2.62"
+          material="color: #d9d9d9; roughness: 0.82; metalness: 0.02"></a-box>
+        <a-box position="0 0.055 -1.28" width="2.50" height="0.11" depth="0.06"
+          material="color: #d9d9d9; roughness: 0.82; metalness: 0.02"></a-box>
+        <a-box position="0 0.055 1.28" width="2.50" height="0.11" depth="0.06"
+          material="color: #d9d9d9; roughness: 0.82; metalness: 0.02"></a-box>
+
+        <!-- MAP画像は競合する下地面のない場所に1枚だけ表示します -->
         <a-plane
-          position="-0.625 0.102 -0.625"
+          position="0 0.12 0"
           rotation="-90 0 0"
-          width="1.25"
-          height="1.25"
-          material="src: #mapTopLeft; shader: flat; side: double; transparent: false">
-        </a-plane>
-        <a-plane
-          position="0.625 0.102 -0.625"
-          rotation="-90 0 0"
-          width="1.25"
-          height="1.25"
-          material="src: #mapTopRight; shader: flat; side: double; transparent: false">
-        </a-plane>
-        <a-plane
-          position="-0.625 0.102 0.625"
-          rotation="-90 0 0"
-          width="1.25"
-          height="1.25"
-          material="src: #mapBottomLeft; shader: flat; side: double; transparent: false">
-        </a-plane>
-        <a-plane
-          position="0.625 0.102 0.625"
-          rotation="-90 0 0"
-          width="1.25"
-          height="1.25"
-          material="src: #mapBottomRight; shader: flat; side: double; transparent: false">
+          width="2.50"
+          height="2.50"
+          material="src: #mapImage; shader: flat; side: double; transparent: false">
         </a-plane>
 
         <!-- 既存の現在地表示を継続使用 -->
