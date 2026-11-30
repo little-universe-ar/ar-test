@@ -21,9 +21,9 @@
     embedded
     vr-mode-ui="enabled: false"
     renderer="antialias: false; alpha: true; colorManagement: true; precision: mediump;"
-    arjs="trackingMethod: best; sourceType: webcam; sourceWidth: 640; sourceHeight: 480; displayWidth: 640; displayHeight: 480; debugUIEnabled: false; detectionMode: mono_and_matrix; matrixCodeType: 3x3;">
+    arjs="trackingMethod: best; sourceType: webcam; sourceWidth: 960; sourceHeight: 540; displayWidth: 960; displayHeight: 540; debugUIEnabled: false; detectionMode: mono_and_matrix; matrixCodeType: 3x3;">
     <a-assets timeout="10000">
-      <img id="mapImage" src="ar-image.png" alt="リトルユニバース館内マップ">
+      <img id="mapImage" src="ar-image.png" crossorigin="anonymous" alt="リトルユニバース館内マップ">
     </a-assets>
 
     <!-- 既存のLUマーカーを継続使用 -->
@@ -54,68 +54,14 @@
           depth="2.62"
           material="color: #d9d9d9; roughness: 0.82; metalness: 0.02">
         </a-box>
+        <!-- 館内MAPを最前面に1枚で表示。文字の読みやすさを最優先にします -->
         <a-plane
-          position="0 0.095 0"
-          rotation="-90 0 0"
-          width="2.7"
-          height="2.55"
-          material="color: #ffffff; roughness: 0.9">
-        </a-plane>
-
-        <!-- 既存の館内MAP画像を継続使用 -->
-        <a-image
-          src="#mapImage"
-          position="0 0.101 0"
+          position="0 0.102 0"
           rotation="-90 0 0"
           width="2.65"
-          height="2.50">
-        </a-image>
-
-        <!-- 動作確認用の簡易立体パーツ。MAPの主要エリアに薄い模型を重ねています -->
-        <a-box
-          position="-0.83 0.16 -0.34"
-          width="0.42"
-          height="0.12"
-          depth="0.62"
-          material="color: #ffffff; opacity: 0.72; transparent: true; roughness: 0.78">
-        </a-box>
-        <a-box
-          position="-0.41 0.17 -0.39"
-          width="0.52"
-          height="0.14"
-          depth="0.66"
-          material="color: #ffb9b3; opacity: 0.66; transparent: true; roughness: 0.74">
-        </a-box>
-        <a-box
-          position="0.18 0.16 -0.44"
-          width="0.48"
-          height="0.12"
-          depth="0.54"
-          material="color: #ffffff; opacity: 0.72; transparent: true; roughness: 0.78">
-        </a-box>
-
-        <!-- レトロ東京エリアを少し高くして現在地を強調 -->
-        <a-box
-          position="-0.18 0.20 0.13"
-          width="0.64"
-          height="0.18"
-          depth="0.78"
-          material="color: #ff8d83; opacity: 0.55; transparent: true; roughness: 0.65">
-        </a-box>
-        <a-box
-          position="0.83 0.16 -0.34"
-          width="0.56"
-          height="0.12"
-          depth="0.98"
-          material="color: #ffb9b3; opacity: 0.62; transparent: true; roughness: 0.76">
-        </a-box>
-        <a-box
-          position="0.74 0.18 0.72"
-          width="0.62"
-          height="0.15"
-          depth="0.32"
-          material="color: #ed1c24; opacity: 0.48; transparent: true; roughness: 0.7">
-        </a-box>
+          height="2.50"
+          material="src: #mapImage; shader: flat; side: double; transparent: false">
+        </a-plane>
 
         <!-- 既存の現在地表示を継続使用 -->
         <a-cone
